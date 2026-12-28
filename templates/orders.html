@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Latest Orders</h2>
+
+{% if orders %}
+
+<table border="1" cellpadding="10" cellspacing="0"
+       style="width:100%; border-collapse:collapse;">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Created</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for o in orders %}
+        <tr>
+            <td>{{ o.order_id }}</td>
+            <td>{{ o.full_name }}</td>
+            <td>{{ o.product }}</td>
+            <td>{{ o.quantity }}</td>
+            <td>Rs. {{ o.total_amount }}</td>
+            <td>{{ o.status }}</td>
+            <td>{{ o.created_at }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+
+{% else %}
+    <p>No orders have been placed yet.</p>
+{% endif %}
+
+<p>Refresh this page to see whether an order changes from PENDING to PROCESSED.</p>
+
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Upload a Product Image to S3</h2>
+
+<form action="{{ url_for('upload') }}"
+      method="POST"
+      enctype="multipart/form-data">
+
+    <label>Select Product</label><br>
+
+    <select name="product_id" required>
+        {% for p in products %}
+            <option value="{{ p.product_id }}">
+                {{ p.name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <label>Select Image</label><br>
+    <input
+        type="file"
+        name="image"
+        accept=".jpg,.jpeg,.png,.webp"
+        required
+    >
+
+    <br><br>
+
+    <button type="submit">Upload Image</button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Our Products</h2>
+
+<div style="display:flex; flex-wrap:wrap; gap:20px;">
+
+{% for p in products %}
+    <div style="border:1px solid #ddd; padding:15px; width:220px;">
+
+        {% if p.image_key and cdn %}
+            <img
+                src="https://{{ cdn }}/{{ p.image_key }}"
+                alt="{{ p.name }}"
+                style="width:100%; height:150px; object-fit:contain;"
+            >
+        {% else %}
+            <p>No image available</p>
+        {% endif %}
+
+        <h3>{{ p.name }}</h3>
+        <p>Rs. {{ p.price }}</p>
+
+    </div>
+{% endfor %}
+
+</div>
+
+<hr>
+
+<h2>Place an Order</h2>
+
+<form action="{{ url_for('place_order') }}" method="POST">
+
+    <label>Full Name</label><br>
+    <input type="text" name="full_name" required><br><br>
+
+    <label>Email Address</label><br>
+    <input type="email" name="email" required><br><br>
+
+    <label>Select Product</label><br>
+    <select name="product_id" required>
+        {% for p in products %}
+            <option value="{{ p.product_id }}">
+                {{ p.name }} - Rs. {{ p.price }}
+            </option>
+        {% endfor %}
+    </select><br><br>
+
+    <label>Quantity (1–10)</label><br>
+    <input type="number" name="quantity" min="1" max="10" value="1" required><br><br>
+
+    <button type="submit">Place Order</button>
+
+</form>
+
+{% endblock %}
